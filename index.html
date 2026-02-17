@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO-лист — Vanilla JS 2026</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Кнопка переключателя тем -->
+    <button
+      id="themeToggle"
+      class="theme-toggle"
+      aria-label="Переключить тему"
+      title="Переключить тему"
+    >
+      <!-- Иконка солнца (показывается в тёмной теме) -->
+      <svg
+        class="theme-icon sun"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+        <path
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M12 2V4M12 20V22M4 12H2M22 12H20M5.64 5.64L4.22 4.22M19.78 19.78L18.36 18.36M5.64 18.36L4.22 19.78M19.78 4.22L18.36 5.64"
+        />
+      </svg>
+
+      <!-- Иконка месяца (показывается в светлой теме) -->
+      <svg
+        class="theme-icon moon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+        />
+      </svg>
+    </button>
+
+    <!-- Основной контент -->
+    <main class="app" role="main" aria-label="TODO-лист">
+      <header class="header">
+        <h1 class="title">Мой TODO-лист</h1>
+      </header>
+
+      <section class="input-section" aria-label="Добавить задачу">
+        <form class="add-form" id="addForm">
+          <label for="taskInput" class="visually-hidden">Новая задача</label>
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Что нужно сделать?"
+            maxlength="100"
+            required
+            aria-required="true"
+            autofocus
+          />
+          <button type="submit" class="add-btn" aria-label="Добавить задачу">
+            Добавить
+          </button>
+        </form>
+      </section>
+
+      <section class="list-section" aria-label="Список задач">
+        <ul class="task-list" id="taskList" role="list" aria-live="polite">
+          <!-- Задачи будут добавляться здесь динамически -->
+        </ul>
+        <div class="empty-state" id="emptyState" role="status">
+          <p>Нет задач. Добавьте первую!</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
